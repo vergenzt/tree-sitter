@@ -148,4 +148,23 @@ Without the anchor, non-consecutive pairs like `a, c` and `b, d` would also be m
 
 The restrictions placed on a pattern by an anchor operator ignore anonymous nodes.
 
+## Recursive Descent
+
+The recursive descent operator, `..`, is used to match child pattern(s) at arbitrary depths below the parent pattern. When included in a pattern, it indicates that the remaining expression(s) after the `..` should be checked for matches against the remaining child(ren) to be processed *or any of their descendants* (depth first).
+
+For example, the below pattern extracts the 
+
+```query
+(call_expression
+	function: (..
+		(member_expression
+			object: (identifier) @object
+			property: (property_identifier) @property
+		)
+  )
+)
+```
+
+
+
 [regex]: https://en.wikipedia.org/wiki/Regular_expression#Basic_concepts
